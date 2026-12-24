@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<!-- Editing: change text in place. Bold your own name with <strong>.
+     Research stop: copy one <li class="stop"> in "Research" (left = earliest). Each stop brings its own road segment (odd stops draw #art,
+     even stops #art2), its blue glow copy (three offset layers, so it reads stronger) and knot; labels alternate above/below the road by themselves. The popup is the <div class="pop">.
+     Honors go in <span class="hon"> under the label, one per line (split by <br>).
+     Paper: copy one <li class="paper">. --x = place on the axis (0 = SC circuits, 1 = QEC); class "up" or "down" = side of the axis;
+     add "far" for the outer row (use it when labels overlap); add "r" to hang the label left of its leader (near the QEC end);
+     add "mid" to open a wide popup beside its title ("up": top-aligned with it, "down": bottom-aligned with the label);
+     --wd sets a wider label (default 17.5%), which is shorter: use it where the row has free space. The popup is the <div class="pop">.
+     "Earlier" entries use the same span classes.
+     Files: art/*.svg (drawings), img/me.jpg (photo), docs/*.pdf (linked PDFs). Every path is relative, so the folder works from any subfolder.
+     test1 and test2 are identical except the landing <header> (test1: art/strands-landing.svg, test2: art/sea-landing.svg); style.css and script.js are the same in both. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Harshvardhan K. Babla</title>
+<meta name="description" content="Harshvardhan K. Babla, Ph.D. candidate in Applied Physics at Yale: quantum error correction, tailored for superconducting circuits.">
+<link rel="icon" href="art/cat-small.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="land">
+  <!-- lines fill one 1600x900 frame; the cat keeps its place on it (style.css, .land > .cat). Three depth layers (#back, #mid, #front) part on scroll and lean away from the pointer (style.css) -->
+  <div class="bg" aria-hidden="true">
+    <svg class="back" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><use href="art/strands-landing.svg#back" width="1600" height="900"/></svg>
+    <svg class="mid" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><use href="art/strands-landing.svg#mid" width="1600" height="900"/></svg>
+    <svg class="front" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><use href="art/strands-landing.svg#front" width="1600" height="900"/></svg>
+  </div>
+  <svg class="cat" viewBox="0 0 400 400" aria-hidden="true">
+    <use href="art/cat.svg#lobes" width="400" height="400"/>
+    <use class="fringes" href="art/cat.svg#fringes" width="400" height="400"/>
+  </svg>
+  <img class="me" src="img/me.jpg" alt="Portrait of Harshvardhan K. Babla" width="240" height="240">
+  <div class="intro">
+    <h1>Harshvardhan K. Babla</h1>
+    <p class="theme">Ph.D. candidate in Applied Physics at Yale</p>
+    <p class="interests">Hi, I'm Harsh 👋🏽. Welcome to my little corner of the internet. I'm a sixth year Ph.D. student in Applied Physics at Yale University. My current research is focused on tailoring quantum error correction for superconducting circuits. I'm grateful to be primarily advised by <a href="https://purigroup.research.yale.edu/" target="_blank">Prof. Shruti Puri</a> and co-advised by <a href="https://rsl.yale.edu/"  target="_blank">Prof. Rob Schoelkopf</a></p>
+    <p class="interests">I graduated from Princeton University in 2021, with a bachelors in Electrical Engineering, and minors in Computer Science and Engineering Physics. While at Princeton, I was fortunate to be advised by <a href="https://houcklab.princeton.edu/"  target="_blank">Prof. Andrew Houck</a> and <a href="http://faculty.ee.princeton.edu/lyon/"  target="_blank">Prof. Stephen A. Lyon</a>.</p>
+    <p class="interests">In my free time, you can find me swimming, drawing, singing, or reading fiction. I also love to cook and make fruit smoothies. I'm always on the look-out for cool recipes; please do email or tweet some of your favorites to me! </p>
+    <ul class="links">
+      <li><a href="mailto:harsh.babla@yale.edu" aria-label="Email" title="Email"><svg aria-hidden="true"><use href="art/icon-email.svg#art"/></svg></a></li>
+      <li><a href="https://scholar.google.com/citations?user=OJP4cEkAAAAJ&amp;hl=en" aria-label="Google Scholar" title="Google Scholar"><svg aria-hidden="true"><use href="art/icon-scholar.svg#art"/></svg></a></li>
+      <li><a href="https://www.linkedin.com/in/harshbabla/" aria-label="LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="art/icon-linkedin.svg#art"/></svg></a></li>
+      <li><a href="https://github.com/HarshBabla99" aria-label="GitHub" title="GitHub"><svg aria-hidden="true"><use href="art/icon-github.svg#art"/></svg></a></li>
+      <li><a href="https://twitter.com/harshbabla" aria-label="X" title="X"><svg aria-hidden="true"><use href="art/icon-x.svg#art"/></svg></a></li>
+      <li><a href="docs/cv.pdf" aria-label="CV (PDF)" title="CV (PDF)"><svg aria-hidden="true"><use href="art/icon-cv.svg#art"/></svg></a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<section id="research" class="sec research" aria-labelledby="research-h">
+  <div class="head">
+    <div>
+      <h2 id="research-h">Research Experience</h2>
+    </div>
+  </div>
+  <ol class="stops">
+    <li class="stop">
+      <svg class="seg" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><use href="art/road-segment.svg#art" width="100" height="10"/><use href="art/road-segment.svg#art2" width="100" height="10"/></svg>
+      <svg class="seg glow" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><use href="art/road-segment.svg#art" width="100" height="10"/><use href="art/road-segment.svg#art2" width="100" height="10"/><use href="art/road-segment.svg#art" y="-.12" width="100" height="10"/><use href="art/road-segment.svg#art2" y="-.12" width="100" height="10"/><use href="art/road-segment.svg#art" y=".12" width="100" height="10"/><use href="art/road-segment.svg#art2" y=".12" width="100" height="10"/></svg>
+      <button class="tap" aria-expanded="false">
+        <span class="when">Jun 2019 – Feb 2020</span>
+        <span class="inst">Houck Lab, Princeton Electrical Engineering</span>
+        <span class="role">Undergraduate researcher</span>
+        <span class="adv">Advisor: Prof. Andrew Houck</span>
+      </button>
+      <div class="pop">
+        <p>Novel materials for high-coherence superconducting qubits. Developed the first generation of tantalum-based transmon qubits: replacing conventional superconductors with tantalum and a wet-etch recipe for sapphire substrates gave average T<sub>1</sub> above 0.3 ms.</p>
+        <p><a href="https://doi.org/10.1038/s41467-021-22030-5">Nature Communications 12, 1779 (2021)</a></p>
+      </div>
+    </li>
+    <li class="stop">
+      <svg class="seg" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><use href="art/road-segment.svg#art" width="100" height="10"/><use href="art/road-segment.svg#art2" width="100" height="10"/></svg>
+      <svg class="seg glow" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><use href="art/road-segment.svg#art" width="100" height="10"/><use href="art/road-segment.svg#art2" width="100" height="10"/><use href="art/road-segment.svg#art" y="-.12" width="100" height="10"/><use href="art/road-segment.svg#art2" y="-.12" width="100" height="10"/><use href="art/road-segment.svg#art" y=".12" width="100" height="10"/><use href="art/road-segment.svg#art2" y=".12" width="100" height="10"/></svg>
+      <button class="tap" aria-expanded="false">
+        <span class="when">May – Aug 2020</span>
+        <span class="inst">Institut Quantique, Université de Sherbrooke</span>
+        <span class="role">Summer research intern</span>
+        <span class="adv">Advisor: Prof. Alexandre Blais</span>
+      </button>
+      <div class="pop">
+        <p>Quantum demolition effects of dispersive readout in circuit QED: how qubit relaxation changes with readout photon number. Theory, and experiments on qubits available through the IBM-Q cloud (Qiskit Pulse).</p>
+        <p><a href="docs/blais_report1.pdf">Report I: Theory</a> · <a href="docs/blais_report2.pdf">Report II: Experiments</a></p>
+      </div>
+    </li>
+    <li class="stop">
+      <svg class="seg" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><use href="art/road-segment.svg#art" width="100" height="10"/><use href="art/road-segment.svg#art2" width="100" height="10"/></svg>
+      <svg class="seg glow" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><use href="art/road-segment.svg#art" width="100" height="10"/><use href="art/road-segment.svg#art2" width="100" height="10"/><use href="art/road-segment.svg#art" y="-.12" width="100" height="10"/><use href="art/road-segment.svg#art2" y="-.12" width="100" height="10"/><use href="art/road-segment.svg#art" y=".12" width="100" height="10"/><use href="art/road-segment.svg#art2" y=".12" width="100" height="10"/></svg>
+      <button class="tap" aria-expanded="false">
+        <span class="when">Sept 2020 – Jul 2021</span>
+        <span class="inst">Lyon Lab, Princeton Electrical Engineering</span>
+        <span class="role">Undergraduate senior thesis</span>
+        <span class="adv">Advisors: Prof. Stephen Lyon, Dr. Anthony Sigilito</span>
+        <span class="hon">Senior thesis awarded A+<br>Peter Mark Award for “Excellence in Material Science Research”<br>Inducted into Sigma Xi</span>
+      </button>
+      <div class="pop">
+        <p>First implementation of quantum dots for electrons-on-helium, for ensemble quantum computing and simulation. Nano-fabrication of large arrays (~10<sup>9</sup>) of nearly identical metal-oxide quantum dots; exact and approximate (Hartree-Fock, constant-interaction) models of their energy transitions.</p>
+        <p><a href="docs/senior_thesis.pdf">Senior thesis</a></p>
+      </div>
+    </li>
+    <li class="stop">
+      <svg class="seg" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><use href="art/road-segment.svg#art" width="100" height="10"/><use href="art/road-segment.svg#art2" width="100" height="10"/></svg>
+      <svg class="seg glow" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><use href="art/road-segment.svg#art" width="100" height="10"/><use href="art/road-segment.svg#art2" width="100" height="10"/><use href="art/road-segment.svg#art" y="-.12" width="100" height="10"/><use href="art/road-segment.svg#art2" y="-.12" width="100" height="10"/><use href="art/road-segment.svg#art" y=".12" width="100" height="10"/><use href="art/road-segment.svg#art2" y=".12" width="100" height="10"/></svg>
+      <button class="tap" aria-expanded="false">
+        <span class="when">Sept 2021 – present</span>
+        <span class="inst">Yale Quantum Institute</span>
+        <span class="role">Ph.D. candidate</span>
+        <span class="adv">Advisors: Prof. Shruti Puri, Prof. Robert Schoelkopf</span>
+        <span class="hon">Science Communications Fellowship (Yale Graduate School of Arts and Sciences)</span>
+      </button>
+      <div class="pop">
+        <p>Bosonic quantum error correction (cat codes and superconducting-cavity dual-rail), measurement-based quantum computing, parametric processes in superconducting qubits.</p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<section id="publications" class="sec pubs" aria-labelledby="pubs-h">
+  <div class="head">
+    <div>
+      <h2 id="pubs-h">Publications</h2>
+      <p class="sub">From superconducting circuits to quantum error correction.</p>
+    </div>
+  </div>
+  <div class="spectrum">
+    <svg class="axis" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><use href="art/spectrum-axis.svg#art" width="100" height="10"/></svg>
+    <p class="end sc">SC circuits</p>
+    <svg class="fig f-chip" aria-hidden="true"><use href="art/chip-small.svg#art" width="100%" height="100%"/></svg>
+    <ol class="papers">
+      <li class="paper down far mid" style="--x:.03; --wd: 20%">
+        <button class="tap" aria-expanded="false"><span class="t">New material platform for superconducting transmon qubits with coherence times exceeding 0.3 milliseconds</span><span class="w">with the Houck lab</span></button>
+        <div class="pop"><p>A. P. M. Place, L. V. H. Rodgers, P. Mundada, B. M. Smitham, M. Fitzpatrick, Z. Leng, A. Premkumar, J. Bryon, A. Vrajitoarea, S. Sussman, G. Cheng, T. Madhavan, <strong>H. K. Babla</strong>, X. H. Le, Y. Gang, B. Jäck, A. Gyenis, N. Yao, R. J. Cava, N. P. de Leon, A. A. Houck, “New material platform for superconducting transmon qubits with coherence times exceeding 0.3 milliseconds”, <a href="https://doi.org/10.1038/s41467-021-22030-5">Nature Communications 12, 1779 (2021)</a>.</p></div>
+      </li>
+      <li class="paper down" style="--x:.12">
+        <button class="tap" aria-expanded="false"><span class="t">Characterization of drive-induced unwanted state transitions in superconducting circuits</span><span class="w">with the Devoret group, D. Weiss, S. Singh</span></button>
+        <div class="pop"><p>S. Hazra, W. Dai, D.K. Weiss, P. Kurilovich, T. Connolly, <strong>H. K. Babla</strong>, S. Singh, V.R. Joshi, A.Z. Ding, P.R. Parakh, J. Venkatraman, X. Xiao, L. Frunzio, M.H. Devoret, “Characterization of drive-induced unwanted state transitions in superconducting circuits”, <a href="https://journals.aps.org/prx/abstract/10.1103/zdpg-mhpc">Phys. Rev. X 16, 011011 (2026)</a>.</p></div>
+      </li>
+      <li class="paper up far" style="--x:.16">
+        <button class="tap" aria-expanded="false"><span class="t">Accelerating Floquet simulations of parametrically driven superconducting circuits using GPUs</span><span class="w">with S. Girvin, S. Puri</span></button>
+        <div class="pop"><p><strong>H. K. Babla</strong>, S. Girvin, S. Puri, “Accelerating Floquet simulations of parametrically driven superconducting circuits using GPUs” (in prep).</p></div>
+      </li>
+      <li class="paper up" style="--x:.20">
+        <button class="tap" aria-expanded="false"><span class="t">Inductively shunted transmon (IST) as a DUST-robust qubit</span><span class="w">with the Schoelkopf group</span></button>
+        <div class="pop">
+          <p><strong>H. K. Babla</strong>, V. Gupta, J. Gianpalmo, N. Thakur, M. Nowicki, B. Kalfus, P. Winkel, S. de Graaf, L. Frunzio, R. Schoelkopf, “Mitigating driven unwanted state transitions with an inductively shunted transmon (theory)” (in prep).</p>
+          <p>V. Gupta, J. Gianpalmo, N. Thakur, <strong>H. K. Babla</strong>, M. Nowicki, B. Kalfus, P. Winkel, S. de Graaf, L. Frunzio, R. Schoelkopf, “Mitigating driven unwanted state transitions with an inductively shunted transmon (experiment)” (in prep).</p>
+        </div>
+      </li>
+      <li class="paper down" style="--x:.30; --wd: 23%">
+        <button class="tap" aria-expanded="false"><span class="t">DUST in a bifurcation-based readout</span><span class="w">with Q. Su, T. Smith, S. Puri</span></button>
+        <div class="pop"><p><strong>H. K. Babla</strong>, Q. Su, T. Smith, S. Puri, “Exploring measurement-induced state transitions in a bifurcation-based readout of a superconducting qubit” (in prep).</p></div>
+      </li>
+      <li class="paper up far mid" style="--x:.53">
+        <button class="tap" aria-expanded="false"><span class="t">Fault-tolerant fusion-based quantum computing with the four-legged cat code</span><span class="w">with the Puri and Schoelkopf groups</span></button>
+        <div class="pop"><p><strong>H. K. Babla</strong>, J. D. Teoh, J. Claes, D. K. Weiss, S. Singh, R. J. Schoelkopf, S. Puri, “Fault-tolerant fusion-based quantum computing with the four-legged cat code”, <a href="https://arxiv.org/abs/2508.03796">arXiv:2508.03796</a> (2025), under review in Phys. Rev. X.</p></div>
+      </li>
+      <li class="paper down" style="--x:.60">
+        <button class="tap" aria-expanded="false"><span class="t">Dual-rail superconducting cavity qubit</span><span class="w">with the Schoelkopf and Ding groups</span></button>
+        <div class="pop">
+          <p>J. D. Teoh*, P. Winkel*, <strong>H. K. Babla</strong>, B. J. Chapman, J. Claes, S. J. de Graaf, J. W. O. Garmon, W. D. Kalfus, Y. Lu, A. Maiti, K. Sahay, N. Thakur, T. Tsunoda, S. H. Xue, L. Frunzio, S. M. Girvin, S. Puri, R. J. Schoelkopf, “Dual-rail encoding with superconducting cavities”, <a href="https://doi.org/10.1073/pnas.2221736120">Proc. Natl. Acad. Sci. U.S.A. 120 (41) e2221736120</a> (2023).</p>
+          <p>E. McKinney, K. Liu, <strong>H. K. Babla</strong>, R. J. Schoelkopf, Y. Ding, “PRISM: A Logical-Physical Boundary Compiler for Dual-Rail Qubits”, <a href="https://arxiv.org/abs/2611.23009">arXiv:2611.23009</a> (2026).</p>
+        </div>
+      </li>
+      <li class="paper up r" style="--x:.80">
+        <button class="tap" aria-expanded="false"><span class="t">Autonomous protection of arbitrary bosonic codes with qubitized dissipators</span><span class="w">with A. Maiti, J. Claes, K. Sahay, S. M. Girvin</span></button>
+        <div class="pop"><p>A. Maiti, J. Claes, <strong>H. K. Babla</strong>, K. Sahay, R. J. Schoelkopf, S. Girvin, “Autonomous protection of arbitrary bosonic codes with qubitized dissipators” (in prep).</p></div>
+      </li>
+      <li class="paper down far r mid" style="--x:.90">
+        <button class="tap" aria-expanded="false"><span class="t">Entropic advantage of Y-errors in the Bacon-Shor code</span><span class="w">with S. Jha, K. Sahay, S. Puri</span></button>
+        <div class="pop"><p>S. Jha, <strong>H. K. Babla</strong>, K. Sahay, S. Puri, “Y-error bias Bacon-Shor code” (in prep).</p></div>
+      </li>
+    </ol>
+    <svg class="fig f-code" aria-hidden="true"><use href="art/surface-code.svg#art" width="100%" height="100%"/></svg>
+    <p class="end qec">QEC</p>
+  </div>
+  <h3 class="earlier-h">Earlier</h3>
+  <ul class="earlier">
+    <li><span class="t">Few-electron quantum dots for electrons-on-helium</span><span class="w"><strong>H. K. Babla</strong>, S. A. Lyon, undergraduate thesis (2021). <a href="docs/senior_thesis.pdf">PDF</a></span></li>
+    <li><span class="t">Tensor-based clustering for fMRI shared response modeling</span><span class="w">J. Hsia, <strong>H. K. Babla</strong>, final project, Mathematics of High Dimensional Data (graduate level), Princeton University (2020). <a href="docs/ele520_report.pdf">PDF</a></span></li>
+  </ul>
+</section>
+</main>
+
+</body>
+</html>

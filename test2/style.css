@@ -1,0 +1,233 @@
+/* One page, three screens: landing, research road, publication spectrum.
+   Art comes from art/*.svg through <use>; it takes its colors from --ink, --accent, --paper. */
+:root {
+  --paper: #FAF8F3;
+  --ink: #1C1B18;
+  --soft: #5F5A50;
+  --accent: #2456E6;
+  --frame: min(100% - 4rem, 1240px);
+  --iw: clamp(24rem, 40vw, 38rem); /* width of the landing text block */
+  --cat: calc(320 * max(100vw / 1600, 100svh / 900)); /* landing cat box: 320 units of the 1600x900 slice frame (80% of the original 400) */
+  --me: calc(.55 * var(--cat)); /* photo = the cat's lobes without their axis lines (247 of 400 units in cat.svg) */
+  --road: clamp(5rem, 13vh, 8rem); /* height of the research road */
+  --sans: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+  --serif: ui-serif, "New York", "Iowan Old Style", Baskerville, Georgia, serif;
+}
+@property --p { syntax: "<percentage>"; inherits: false; initial-value: 0%; } /* glow band progress, animated on scroll (motion below) */
+* { box-sizing: border-box; }
+html { overflow-x: clip; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.6 var(--sans); }
+p, h1, h2, h3 { margin: 0; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+h1, h2, .theme, .interests em, .end, .inst, .t, .earlier-h { font-family: var(--serif); font-style: italic; font-weight: 400; }
+svg { display: block; overflow: visible; }
+
+/* ---------- landing ---------- */
+.land {
+  --pad: max(2rem, 50% - 620px); /* same side margin as the frame below */
+  position: relative; isolation: isolate; height: 100svh; overflow: clip; padding-inline: var(--pad);
+  display: flex; align-items: center; gap: 3rem;
+}
+.bg, .bg > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bg {
+  z-index: -1;
+  /* lines fade under the text block and at the bottom edge */
+  mask: radial-gradient(calc(var(--iw) * .72) 46% at calc(var(--pad) + var(--me) + 3rem + var(--iw) / 2) 50%, #0002 55%, #000),
+        linear-gradient(#000 70%, #0000);
+  mask-composite: intersect;
+}
+.intro { width: var(--iw); flex: none; container-type: inline-size; text-align: justify; }
+.me { width: min(var(--me), 100%); height: auto; aspect-ratio: 1; flex: none; border-radius: 50%; object-fit: cover; }
+h1 { font-size: 11.2cqi; line-height: 1; letter-spacing: -.02em; margin: 0 0 .9rem; white-space: nowrap; } /* 11.2cqi makes this name span the block; retune if the name changes */
+.theme { font-size: max(1.15rem, 4.3cqi); line-height: 1.25; color: var(--accent); margin-bottom: 1.4rem; }
+.lede { margin-bottom: .9rem; }
+.interests { color: var(--soft); margin-bottom: 1.6rem; }
+.interests em { color: var(--ink); font-size: 1.08em; }
+.links { list-style: none; padding: 0; margin: 0; display: flex; justify-content: space-between; }
+.links a { display: grid; place-items: center; width: 3rem; height: 3rem; color: var(--ink); }
+.links a:hover { color: var(--accent); }
+.links svg { width: 2.2rem; height: 2.2rem; }
+/* the cat is level with photo and text, and centred where the 1600x900 slice frame puts (1250, 450): x = 50% + 450 * max(W/1600, H/900) */
+.land > .cat { position: absolute; z-index: -1; width: var(--cat); height: var(--cat); top: calc(50% - var(--cat) / 2); left: calc(50% + max(28.125%, 50svh) - var(--cat) / 2); }
+
+/* ---------- sections ---------- */
+.sec {
+  width: var(--frame); margin-inline: auto; height: 100svh;
+  display: flex; flex-direction: column; padding-block: clamp(1.5rem, 7vh, 4.5rem) clamp(1rem, 4vh, 2.5rem);
+}
+.head { display: flex; justify-content: space-between; align-items: center; gap: 2rem; }
+h2 { font-size: clamp(2.2rem, 4vw, 3.3rem); line-height: 1.05; margin-bottom: .4rem; }
+.sub { color: var(--soft); font-size: 1.125rem; }
+main { padding-bottom: 4svh; } /* a little empty space at the very bottom */
+
+/* buttons that open popups look like plain text */
+.tap { all: unset; display: block; cursor: pointer; }
+.tap:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* popup box (mockup E), anchored to its item. Shown on hover (wide screens), keyboard focus, or pinned by a tap (script.js) */
+.pop {
+  display: none; position: absolute; z-index: 10; width: min(30rem, 86vw);
+  background: var(--paper); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  box-shadow: 0 14px 34px -18px rgb(28 27 24 / .35);
+  padding: .9rem 1.1rem; font: .85rem/1.5 var(--sans); color: var(--ink); text-align: left;
+}
+.pop::before { content: ""; position: absolute; inset: -.75rem; z-index: -1; } /* invisible margin, so the pointer can cross the gap to the box */
+.pop p + p { margin-top: .6rem; }
+/* focus inside opens the box, except focus a mouse click leaves on the button (so a second click still closes it).
+   Not :has(:focus-visible): Chrome hides the box mid-Tab, so its links were unreachable */
+:is(.stop, .paper):where(.open, :focus-within:not(:has(> .tap:focus:not(:focus-visible)))) { --c: var(--accent); z-index: 5; }
+:is(.stop, .paper):where(.open, :focus-within:not(:has(> .tap:focus:not(:focus-visible)))) .pop { display: block; }
+@media (hover: hover) and (min-width: 900px) {
+  :is(.stop, .paper):hover { --c: var(--accent); z-index: 6; }
+  :is(.stop, .paper):hover .pop { display: block; }
+  /* hovering another item hides the pinned or focused one, so only one box shows at a time */
+  :is(.stops, .papers):has(> :hover) > :not(:hover) { --c: initial; }
+  :is(.stops, .papers):has(> :hover) > :not(:hover) .pop { display: none; }
+}
+
+/* ---------- research road: every stop draws its own segment, so a new <li> adds a knot ---------- */
+.stops { list-style: none; padding: 0; margin: 0; flex: 1; min-height: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+.stop { position: relative; pointer-events: none; }
+.stop > * { pointer-events: auto; }
+.seg { position: absolute; top: 50%; left: 0; width: 100%; height: var(--road); translate: 0 -50%; mask: var(--fade); }
+.stop:nth-child(odd) use:nth-child(even), .stop:nth-child(even) use:nth-child(odd) { display: none; } /* tiles alternate #art, #art2 */
+.stop { --fade: linear-gradient(#000 0 0); }
+.stop:first-child { --fade: linear-gradient(90deg, #0000, #000 45%); }
+.stop:last-child { --fade: linear-gradient(90deg, #000 55%, #0000); }
+.glow { display: none; --ink: var(--accent); } /* blue copy of the road, shown through a moving band (motion below) */
+.stop::before { /* node at the knot */
+  content: ""; position: absolute; z-index: 1; left: 50%; top: 50%; width: 13px; height: 13px; translate: -50% -50%;
+  border: 1.5px solid var(--c, var(--ink)); border-radius: 50%; background: var(--c, var(--paper)); transition: background-color .25s, border-color .25s;
+}
+/* labels alternate above (odd stops) and below (even stops) the road; the popup opens on the other side */
+.stop .tap { position: absolute; left: 0; right: 0; text-align: center; padding: 0 .75rem; }
+.stop .pop { left: 0; right: 0; width: auto; }
+.stop:nth-child(odd) .tap, .stop:nth-child(even) .pop { bottom: calc(50% + var(--road) / 2); }
+.stop:nth-child(even) .tap, .stop:nth-child(odd) .pop { top: calc(50% + var(--road) / 2); }
+.stop .tap > span { display: block; }
+.when { color: var(--soft); font-variant-numeric: tabular-nums; }
+.inst { font-size: 1.35rem; line-height: 1.2; margin: .2rem 0 .3rem; color: var(--c, var(--ink)); transition: color .25s; }
+.adv { font-size: .9rem; color: var(--soft); }
+.hon { font-size: .8rem; line-height: 1.4; color: var(--soft); margin-top: .35rem; }
+
+/* ---------- publications spectrum (mockup D): labels hang off leaders; script.js puts each popup in nearby whitespace ---------- */
+.spectrum {
+  --ax: 6rem; /* height of the axis strands */
+  position: relative; flex: 1; min-height: 0; margin: 1.5rem 6.5rem 0; container-type: size; /* cqh = spectrum height */
+}
+.axis { position: absolute; left: 0; top: 50%; width: 100%; height: var(--ax); translate: 0 -50%; }
+.end { position: absolute; top: 50%; translate: 0 -50%; font-size: 1.35rem; line-height: 1.1; }
+.sc { right: calc(100% + 1rem); text-align: right; width: 5rem; }
+.qec { left: calc(100% + 1rem); color: var(--accent); }
+.fig { position: absolute; width: clamp(5rem, 13cqw, 8.5rem); aspect-ratio: 1; }
+.f-chip { left: 0; bottom: calc(50% + var(--ax) / 2 + .3rem); aspect-ratio: 4 / 3; }
+.f-code { right: 0; bottom: calc(50% + var(--ax) / 2 + .7rem); }
+.papers { list-style: none; margin: 0; padding: 0; }
+.paper, .earlier li { font-size: clamp(.75rem, 1.1vw, .9rem); line-height: 1.3; }
+.paper {
+  --lead: 2rem; /* leader length of the inner row: clears the strands, which spread widest only at the ends */
+  position: absolute; left: calc(var(--x) * 100%); width: var(--wd, 17.5%); padding-left: .75rem; color: var(--soft);
+}
+.up { bottom: calc(50% + var(--lead)); }
+.down { top: calc(50% + var(--lead)); }
+.r { left: auto; right: calc((1 - var(--x)) * 100%); padding: 0 .75rem 0 0; text-align: right; }
+.paper::before, .paper::after { content: ""; position: absolute; left: 0; background: var(--c, var(--ink)); }
+.paper::before { width: 1px; top: .25rem; bottom: .25rem; opacity: .6; } /* leader, from the label down to the axis */
+.paper::after { width: 7px; height: 7px; left: -3px; border-radius: 50%; box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--c, var(--ink)); } /* ringed dot on the axis */
+.r::before { left: auto; right: 0; }
+.r::after { left: auto; right: -3px; }
+.up::before { bottom: calc(-1 * var(--lead)); }
+.down::before { top: calc(-1 * var(--lead)); }
+.up::after { bottom: calc(-1 * var(--lead) - 3.5px); }
+.down::after { top: calc(-1 * var(--lead) - 3.5px); }
+/* outer row: label sits at the edge of the spectrum, its leader runs to the axis at 50cqh */
+.up.far { top: 0; bottom: auto; }
+.down.far { top: auto; bottom: 0; }
+.far::before { height: calc(50cqh - .25rem); }
+.up.far::before { bottom: auto; }
+.down.far::before { top: auto; }
+.up.far::after { top: calc(50cqh - 3.5px); bottom: auto; }
+.down.far::after { top: auto; bottom: calc(50cqh - 3.5px); }
+.t { display: block; font-size: 1.1em; line-height: 1.25; color: var(--c, var(--ink)); margin-bottom: .2rem; }
+.w { display: block; }
+.paper .pop { left: 0; top: calc(100% + .5rem); } /* script.js moves it to the nearest spot that covers no text */
+.earlier-h { font-size: 1.35rem; margin-top: .6rem; }
+.earlier { list-style: none; padding: 0; margin: .2rem 0 0; color: var(--soft); }
+.earlier li { margin-top: .3rem; }
+.earlier :is(.t, .w) { display: inline; margin-right: .6rem; } /* one line per entry, same fonts as the spectrum labels */
+
+/* ---------- narrow: everything stacks, road and spectrum run top to bottom ---------- */
+@media (max-width: 899px) {
+  :root { --frame: min(100% - 2.5rem, 40rem); --iw: 100%; }
+  .land { --pad: 1.25rem; height: auto; min-height: 100svh; flex-direction: column; justify-content: center; gap: 1.5rem; padding-block: 3rem; }
+  .me { align-self: center; }
+  .bg { mask: linear-gradient(#0004, #0004 75%, #0000); } /* faint waves behind the text, no cat */
+  .land > .cat { display: none; }
+  .sec { height: auto; min-height: 100svh; }
+  .seg use, .axis use { transform: matrix(0, .1, 10, 0, 0, 0); } /* turn the horizontal art upright */
+  .stops { display: block; flex: none; margin-top: 2rem; padding-left: 3rem; }
+  .stop { padding: 0 0 2.2rem; }
+  .seg, .axis { left: -3rem; top: 0; width: 2.5rem; height: 100%; translate: none; }
+  .axis { left: 0; }
+  .intro { hyphens: auto; } /* justified text on a phone needs hyphens */
+  .stop::before { left: -1.75rem; top: .8rem; }
+  .stop:first-child { --fade: linear-gradient(#0000, #000 3rem); }
+  .stop:last-child { --fade: linear-gradient(#000 50%, #0000); }
+  .glow { --dir: 180deg; }
+  .stop .tap { position: static; text-align: left; padding: 0; }
+  .pop, .stop .pop, .paper .pop { position: static; width: auto; margin-top: .6rem; box-shadow: none; }
+  .spectrum { margin: 1.5rem 0 0; padding-left: 3rem; container-type: normal; display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 1.5rem; }
+  .papers { grid-column: 1 / -1; }
+  .f-code { order: 1; } /* after the QEC label */
+  .end, .fig { position: static; translate: none; text-align: left; margin-bottom: 1.2rem; }
+  .paper, .r { position: relative; inset: auto; width: auto; margin: 0 0 1.6rem; padding: 0; text-align: left; font-size: .95rem; }
+  .paper::before { display: none; }
+  .papers .paper::after { left: calc(-1.75rem - 3.5px); right: auto; top: .5rem; bottom: auto; }
+  .earlier { padding-left: 3rem; }
+  .earlier li { font-size: .95rem; }
+}
+
+/* ---------- motion: art only, driven by scroll; text never moves ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* landing wave layers. --d: scroll shift on top of .bg's 5vh drift (net: back 9vh, mid 5vh like the cat, front 1vh and sideways), so nearer layers lag less.
+     --a: lean away from the pointer (script.js sets --mx, --my). --k: overscan, so a shifted layer shows no bare edge; scaled about the cat's point, so the cat keeps its place */
+  .bg > svg { scale: var(--k); transform-origin: calc(50% + max(28.125%, 50svh)) 50%; will-change: translate, transform; }
+  .bg > .back { --k: 1.02; --a: 6px; --d: 0 4vh; }
+  .bg > .mid { --k: 1.045; --a: 14px; --d: 0 0; }
+  .bg > .front { --k: 1.08; --a: 26px; --d: 1.5vw -4vh; }
+  @media (hover: hover) and (min-width: 900px) {
+    .bg > svg { transform: translate(calc(var(--mx, 0) * -1 * var(--a)), calc(var(--my, 0) * -1 * var(--a))); transition: transform .8s cubic-bezier(.2, .7, .3, 1); }
+  }
+  @supports (animation-timeline: view()) {
+    .research { view-timeline: --research; }
+    .pubs { view-timeline: --pubs; }
+    /* a soft band lets the blue copy through; --at = band centre on this stop's tile, from 15% of the road before it (--p 0%)
+       to the last knot (--p 100%). No var() in the keyframes: --n is set by script.js after the first style, so Chrome would never pick it up */
+    .stop[style] > .glow { /* [style]: --i, --n come from script.js; without them the whole road would turn blue */
+      display: block; --at: calc(var(--p) * (1.15 * var(--n) - .5) - (.15 * var(--n) + var(--i)) * 100%); --w: calc(12% * var(--n));
+      mask: var(--fade), linear-gradient(var(--dir, 90deg), #0000 calc(var(--at) - var(--w)), #000 var(--at), #0000 calc(var(--at) + var(--w)));
+      mask-composite: intersect;
+      animation: band linear both; animation-timeline: --research; animation-range: cover 32% cover 52%;
+    }
+    .cat, .fringes, .bg { animation: grow linear both; animation-timeline: scroll(root); animation-range: 0 100svh; }
+    .fringes { animation-name: fade; }
+    .bg { animation-name: drift; }
+    .bg > svg { animation: depth linear both; animation-timeline: scroll(root); animation-range: 0 100svh; } /* wave layers part as the landing scrolls away */
+    /* chip and surface code turn in from opposite ends, face the screen while the section is centred, then turn out */
+    .fig { animation: flip linear both; animation-timeline: --pubs; animation-range: cover 20% cover 100%; }
+    .f-chip { --s: 1; }
+    .f-code { --s: -1; }
+    @media (max-width: 899px) { .f-code { animation-timeline: view(); animation-range: cover 0% cover 80%; } } /* far down the stacked list: turns when it scrolls into view */
+  }
+}
+@keyframes band { to { --p: 100%; } }
+@keyframes grow { to { scale: 1.2; rotate: 30deg; translate: 0 5vh; } } /* translate = the lines' drift, so the cat stays on its waves */
+@keyframes fade { to { opacity: 0; } }
+@keyframes drift { to { translate: 0 5vh; } }
+@keyframes depth { to { translate: var(--d); } }
+@keyframes flip {
+  from { transform: perspective(30rem) rotateX(20deg) rotateY(calc(var(--s) * 70deg)); }
+  37.5%, 62.5% { transform: perspective(30rem) rotateX(0deg) rotateY(0deg); } /* = cover 50%..70%: flat from the centred section to the page end */
+  to { transform: perspective(30rem) rotateX(-20deg) rotateY(calc(var(--s) * -70deg)); }
+}

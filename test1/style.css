@@ -20,7 +20,7 @@ body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625r
 p, h1, h2, h3 { margin: 0; }
 a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .2em; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-h1, h2, .theme, .interests em, .end, .inst, .t, .earlier-h { font-family: var(--serif); font-style: italic; font-weight: 400; }
+h1, h2, .theme, .end, .inst, .t, .earlier-h { font-family: var(--serif); font-style: italic; font-weight: 400; }
 svg { display: block; overflow: visible; }
 
 /* ---------- landing ---------- */
@@ -41,9 +41,7 @@ svg { display: block; overflow: visible; }
 .me { width: min(var(--me), 100%); height: auto; aspect-ratio: 1; flex: none; border-radius: 50%; object-fit: cover; }
 h1 { font-size: 11.2cqi; line-height: 1; letter-spacing: -.02em; margin: 0 0 .9rem; white-space: nowrap; } /* 11.2cqi makes this name span the block; retune if the name changes */
 .theme { font-size: max(1.15rem, 4.3cqi); line-height: 1.25; color: var(--accent); margin-bottom: 1.4rem; }
-.lede { margin-bottom: .9rem; }
 .interests { color: var(--soft); margin-bottom: 1.6rem; }
-.interests em { color: var(--ink); font-size: 1.08em; }
 .links { list-style: none; padding: 0; margin: 0; display: flex; justify-content: space-between; }
 .links a { display: grid; place-items: center; width: 3rem; height: 3rem; color: var(--ink); }
 .links a:hover { color: var(--accent); }
@@ -56,7 +54,6 @@ h1 { font-size: 11.2cqi; line-height: 1; letter-spacing: -.02em; margin: 0 0 .9r
   width: var(--frame); margin-inline: auto; height: 100svh;
   display: flex; flex-direction: column; padding-block: clamp(1.5rem, 7vh, 4.5rem) clamp(1rem, 4vh, 2.5rem);
 }
-.head { display: flex; justify-content: space-between; align-items: center; gap: 2rem; }
 h2 { font-size: clamp(2.2rem, 4vw, 3.3rem); line-height: 1.05; margin-bottom: .4rem; }
 .sub { color: var(--soft); font-size: 1.125rem; }
 main { padding-bottom: 4svh; } /* a little empty space at the very bottom */
@@ -183,7 +180,7 @@ main { padding-bottom: 4svh; } /* a little empty space at the very bottom */
   .papers { grid-column: 1 / -1; }
   .f-code { order: 1; } /* after the QEC label */
   .end, .fig { position: static; translate: none; text-align: left; margin-bottom: 1.2rem; }
-  .paper, .r { position: relative; inset: auto; width: auto; margin: 0 0 1.6rem; padding: 0; text-align: left; font-size: .95rem; }
+  .paper { position: relative; inset: auto; width: auto; margin: 0 0 1.6rem; padding: 0; text-align: left; font-size: .95rem; }
   .paper::before { display: none; }
   .papers .paper::after { left: calc(-1.75rem - 3.5px); right: auto; top: .5rem; bottom: auto; }
   .earlier { padding-left: 3rem; }

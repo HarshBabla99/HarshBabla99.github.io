@@ -160,8 +160,8 @@ main { padding-bottom: 4svh; } /* a little empty space at the very bottom */
 /* ---------- narrow: everything stacks, road and spectrum run top to bottom ---------- */
 @media (max-width: 899px) {
   :root { --frame: min(100% - 2.5rem, 40rem); --iw: 100%; }
-  .land { --pad: 1.25rem; height: auto; min-height: 100svh; flex-direction: column; justify-content: center; gap: 1.5rem; padding-block: 3rem; }
-  .me { align-self: center; }
+  .land { --pad: 1.25rem; height: auto; min-height: 100svh; flex-direction: column; justify-content: center; gap: 1rem; padding-block: 1.25rem; }
+  .me { align-self: center; width: min(8.5rem, 15svh, 100%); } /* small photo so the long intro fits one phone screen */
   .bg { mask: linear-gradient(#0004, #0004 75%, #0000); } /* faint waves behind the text, no cat */
   .land > .cat { display: none; }
   .sec { height: auto; min-height: 100svh; }
@@ -171,6 +171,8 @@ main { padding-bottom: 4svh; } /* a little empty space at the very bottom */
   .seg, .axis { left: -3rem; top: 0; width: 2.5rem; height: 100%; translate: none; }
   .axis { left: 0; }
   .intro { hyphens: auto; } /* justified text on a phone needs hyphens */
+  .theme { margin-bottom: .8rem; }
+  .interests { font-size: .9rem; line-height: 1.45; margin-bottom: .75rem; }
   .stop::before { left: -1.75rem; top: .8rem; }
   .stop:first-child { --fade: linear-gradient(#0000, #000 3rem); }
   .stop:last-child { --fade: linear-gradient(#000 50%, #0000); }

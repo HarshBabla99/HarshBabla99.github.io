@@ -29,8 +29,8 @@ svg { display: block; overflow: visible; }
 /* ---------- landing ---------- */
 .land {
   --pad: max(2rem, 50% - 620px); /* same side margin as the frame below */
-  position: relative; isolation: isolate; height: 100svh; overflow: clip; padding-inline: var(--pad);
-  display: flex; align-items: center; gap: 3rem;
+  position: relative; isolation: isolate; min-height: 100svh; overflow: clip; padding: 1.5rem var(--pad);
+  display: flex; align-items: center; gap: 3rem; /* min-height: grows on short windows instead of clipping the intro */
 }
 .bg, .bg > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .bg {
@@ -114,7 +114,9 @@ main { padding-bottom: 4svh; } /* a little empty space at the very bottom */
 /* ---------- publications spectrum (mockup D): labels hang off leaders; script.js puts each popup in nearby whitespace ---------- */
 .spectrum {
   --ax: 6rem; /* height of the axis strands */
-  position: relative; flex: 1; min-height: 33rem; margin: 1.5rem 6.5rem 0; container-type: size; /* cqh = spectrum height; 33rem keeps labels apart on short screens (laptops at 125-150% scaling), the section then grows */
+  position: relative; flex: 1 0 max(33rem, 1110px - 46.7vw); margin: 1.5rem 6.5rem 0; container-type: size;
+  /* cqh = spectrum height (leaders use it). A flex basis, not min-height (that makes cqh 0). The basis keeps labels apart on short screens
+     (laptops at 125-150% scaling) and on narrow wide ones, where labels wrap more (measured: 660px at 900 wide down to 500px at 1280, plus 20px); the section then grows */
 }
 .axis { position: absolute; left: 0; top: 50%; width: 100%; height: var(--ax); translate: 0 -50%; }
 .end { position: absolute; top: 50%; translate: 0 -50%; font-size: 1.35rem; line-height: 1.1; }
@@ -179,7 +181,7 @@ main { padding-bottom: 4svh; } /* a little empty space at the very bottom */
   .glow { --dir: 180deg; }
   .stop .tap { position: static; text-align: left; padding: 0; }
   .pop, .stop .pop, .paper .pop { position: static; width: auto; margin-top: .6rem; box-shadow: none; }
-  .spectrum { margin: 1.5rem 0 0; padding-left: 3rem; min-height: 0; container-type: normal; display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 1.5rem; }
+  .spectrum { margin: 1.5rem 0 0; padding-left: 3rem; flex: 1 0 auto; container-type: normal; display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 1.5rem; }
   .papers { grid-column: 1 / -1; }
   .f-code { order: 1; } /* after the QEC label */
   .end, .fig { position: static; translate: none; text-align: left; margin-bottom: 1.2rem; }

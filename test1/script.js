@@ -54,7 +54,7 @@ function place() {
         for (let y = Math.max(sec.top + 8, t.top - h - 160); y <= Math.min(sec.bottom - h - 8, t.bottom + 160); y += 12) {
           const gap = Math.hypot(Math.max(0, t.left - x - w, x - t.right), Math.max(0, t.top - y - h, y - t.bottom));
           if (gap > 160 || gap >= best.cost) continue; // cost is never below gap
-          const cost = text.reduce((s, r) => s + cover(x, y, w, h, r), 0) * 100 + gap;
+          const cost = text.reduce((s, r) => s + cover(x, y, w, h, r), 0) * 100 + cover(x, y, w, h, t) * 1e6 + gap; // never over its own title
           if (cost < best.cost) best = { cost, x, y, rem };
         }
     });
@@ -63,6 +63,7 @@ function place() {
   });
 }
 place();
+document.fonts.ready.then(place); // label sizes change when the bundled fonts arrive
 let queued = 0; // place() takes ~50 ms, so run it at most once per frame while the window is resized
 addEventListener('resize', () => queued ||= requestAnimationFrame(() => { queued = 0; place(); }));
 
